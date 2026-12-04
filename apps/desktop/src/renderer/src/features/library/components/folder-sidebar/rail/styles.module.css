@@ -7,6 +7,11 @@
   padding: var(--ds-space-md);
 }
 
+.rail .fish-muted {
+  --avatar-body: currentColor;
+  --avatar-eyes: var(--ds-background-primary);
+}
+
 .items {
   flex: 1;
 }

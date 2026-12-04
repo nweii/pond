@@ -20,6 +20,7 @@ import {
   newSmartFolder,
 } from "@/features/library/components/new-menu/actions";
 import { libraryMenuItems } from "@/features/library/components/new-menu/spec";
+import { WorkspaceMenu } from "@/features/library/components/workspace-menu";
 import {
   SIDEBAR_DESTINATION_LABELS,
   SIDEBAR_SECTION_LABELS,
@@ -141,14 +142,14 @@ export function SidebarMenu({ children }: { children: ReactElement }) {
   );
 }
 
-/** The ⋯ button puts Library maintenance and the sidebar menu in reach without a right-click. */
+/** The header switches libraries while the ⋯ button puts Library maintenance and the sidebar menu in reach. */
 export function LibraryHeader() {
   const { buildItems, dialog } = useSidebarMenu();
 
   return (
     <>
       <Sidebar.GroupHeader>
-        <Sidebar.GroupLabel>Library</Sidebar.GroupLabel>
+        <WorkspaceMenu variant="header" />
         <SpecMoreMenu
           label="More Library Actions"
           buildItems={() => [

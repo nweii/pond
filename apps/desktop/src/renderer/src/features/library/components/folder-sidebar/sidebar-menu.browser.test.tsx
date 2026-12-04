@@ -144,16 +144,45 @@ describe("sidebar background menu", () => {
     }
   });
 
-  it("opens from the Library group label", async () => {
+  it("opens from the Library header title", async () => {
     await harness.mount();
-    const label = [...harness.host.querySelectorAll("*")].find(
-      (node) => node.children.length === 0 && node.textContent === "Library",
-    );
-    if (!label) {
-      throw new Error("Missing Library label");
-    }
+    const label = await vi.waitFor(() => {
+      const match = [...harness.host.querySelectorAll("*")].find(
+        (node) => node.children.length === 0 && node.textContent === "My Pond",
+      );
+      if (!match) {
+        throw new Error("Missing Library header title");
+      }
+      return match;
+    });
     await rightClick(label);
     expect(hasMenuItem("Sections")).toBe(true);
+  });
+
+  it("switches libraries from the Library header title", async () => {
+    await harness.mount();
+    const switcher = await vi.waitFor(() => {
+      const match = harness.host.querySelector<HTMLButtonElement>(
+        '[data-slot="group-header"] button[aria-haspopup="menu"]',
+      );
+      if (!match || match.textContent?.trim() !== "My Pond") {
+        throw new Error("Missing Library switcher trigger");
+      }
+      return match;
+    });
+    await act(async () => switcher.click());
+    await vi.waitFor(() => {
+      expect(hasMenuItem("Library Settings")).toBe(true);
+    });
+    for (const label of [
+      "Create Library",
+      "Open Library",
+      "Merge Library",
+      "Customize Library",
+      "Library Settings",
+    ]) {
+      expect(hasMenuItem(label)).toBe(true);
+    }
   });
 
   it("opens Library and sidebar actions from the header's More button", async () => {

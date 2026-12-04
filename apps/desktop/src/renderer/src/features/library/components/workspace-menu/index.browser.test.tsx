@@ -118,6 +118,37 @@ describe("workspace menu", () => {
     }
   });
 
+  it("renders the library name with a chevron in header variant", async () => {
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={client}>
+          <WorkspaceMenu variant="header" />
+        </QueryClientProvider>,
+      );
+    });
+    const trigger = host.querySelector("button");
+    if (!trigger) {
+      throw new Error("Missing header workspace menu trigger");
+    }
+    await vi.waitFor(() => expect(trigger.textContent?.trim()).toBe("Memes"));
+    expect(trigger.querySelector("svg")).not.toBeNull();
+    expect(trigger.querySelector("img")).toBeNull();
+    await act(async () => trigger.click());
+    await vi.waitFor(() =>
+      expect(document.body.textContent).toContain("Library Settings"),
+    );
+    const text = document.body.textContent ?? "";
+    expect(text).toContain("Memes");
+    expect(text).toContain("Work");
+    expect(text).toContain("Create Library");
+    expect(text).toContain("Open Library");
+    expect(text).toContain("Merge Library");
+    expect(text).toContain("Customize Library");
+  });
+
   it("switches to a recent library", async () => {
     const switched = Promise.withResolvers<QueryInput<"library.switchTo">>();
     bridge.use({

@@ -15,6 +15,25 @@ describe("folder sidebar navigation", () => {
     return [...harness.host.querySelectorAll('[aria-current="page"]')];
   }
 
+  it("places the library switcher at the bottom of the rail above Help", async () => {
+    await harness.mount();
+    const switcher = await vi.waitFor(() => harness.iconButton("My Pond"));
+    const downloads = harness.button("Downloads");
+    const help = harness.iconButton("Help");
+    expect(
+      downloads.compareDocumentPosition(switcher) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      switcher.compareDocumentPosition(help) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    await act(async () => switcher.click());
+    await vi.waitFor(() => {
+      expect(document.body.textContent).toContain("Library Settings");
+    });
+  });
+
   it("opens a fish from the Fish group", async () => {
     harness.set({
       fish: [

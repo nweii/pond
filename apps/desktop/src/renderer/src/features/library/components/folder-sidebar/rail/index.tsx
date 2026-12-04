@@ -139,7 +139,6 @@ export function Rail({ value, sections, onSectionChange }: RailProps) {
   return (
     <nav className={styles.rail} aria-label="Sidebar Sections">
       <Tooltip.Group>
-        <WorkspaceMenu />
         <ToggleGroup
           className={styles.items}
           variant="rail"
@@ -168,6 +167,7 @@ export function Rail({ value, sections, onSectionChange }: RailProps) {
           <UpdateButton />
           <WhatsNewButton />
         </ToggleGroup>
+        <WorkspaceMenu />
         <HelpMenu />
       </Tooltip.Group>
     </nav>

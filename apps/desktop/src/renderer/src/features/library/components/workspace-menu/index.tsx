@@ -154,7 +154,7 @@ export function WorkspaceMenu() {
           </Menu.Trigger>
         </Tooltip>
         <Menu.Portal>
-          <Menu.Positioner align="start" side="right">
+          <Menu.Positioner align="end" side="right">
             <Menu.Popup
               className={styles.switcher}
               style={cssVars({ "--menu-width": `${sidebarWidth - 30}px` })}

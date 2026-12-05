@@ -1,5 +1,6 @@
 import {
   IconCheck,
+  IconChevronDown,
   IconFaceSmile,
   IconFolderOpen,
   IconFolderPlus,
@@ -114,7 +115,11 @@ function LibraryMenuContent({
   );
 }
 
-export function WorkspaceMenu() {
+interface WorkspaceMenuProps {
+  variant?: "rail" | "header";
+}
+
+export function WorkspaceMenu({ variant = "rail" }: WorkspaceMenuProps) {
   const [open, setOpen] = useState(false);
   const sidebarWidth = useSidebarWidth();
   const { data: info } = useQuery({
@@ -126,7 +131,7 @@ export function WorkspaceMenu() {
     queryFn: () => window.pond.query("library.recent", {}),
   });
   const [customizeOpen, setCustomizeOpen] = useState(false);
-  const name = info?.name || "Pond";
+  const name = info?.name || (variant === "header" ? "Library" : "Pond");
 
   return (
     <>
@@ -137,24 +142,42 @@ export function WorkspaceMenu() {
           if (next) void refetch();
         }}
       >
-        <Tooltip label={name} side="right">
+        {variant === "header" ? (
           <Menu.Trigger
-            icon
+            className={styles.trigger}
             variant="ghost"
+            size="sm"
             rounding="rounded"
-            aria-label={name}
           >
-            <span className={styles.mark} aria-hidden>
-              <img
-                className={styles.icon}
-                src={info?.icon ?? defaultAppIcon}
-                alt=""
-              />
+            <span className={styles.name} title={name}>
+              {name}
             </span>
+            <IconChevronDown size={12} className={styles.chevron} aria-hidden />
           </Menu.Trigger>
-        </Tooltip>
+        ) : (
+          <Tooltip label={name} side="right">
+            <Menu.Trigger
+              icon
+              variant="ghost"
+              rounding="rounded"
+              aria-label={name}
+            >
+              <span className={styles.mark} aria-hidden>
+                <img
+                  className={styles.icon}
+                  src={info?.icon ?? defaultAppIcon}
+                  alt=""
+                />
+              </span>
+            </Menu.Trigger>
+          </Tooltip>
+        )}
         <Menu.Portal>
-          <Menu.Positioner align="start" side="right">
+          <Menu.Positioner
+            align="start"
+            side={variant === "header" ? "bottom" : "right"}
+            sideOffset={6}
+          >
             <Menu.Popup
               className={styles.switcher}
               style={cssVars({ "--menu-width": `${sidebarWidth - 30}px` })}

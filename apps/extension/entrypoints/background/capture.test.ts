@@ -9,6 +9,13 @@ describe("seedForSite", () => {
     expect(seedForSite(POST, seed)).toEqual(seed);
   });
 
+  it("passes an Instagram Seed from instagram.com", () => {
+    const instagram = { ...seed, source: "instagram", post: { code: "C1" } };
+    expect(seedForSite("https://www.instagram.com/p/C1/", instagram)).toEqual(
+      instagram,
+    );
+  });
+
   it("drops a Seed for another Source, so the save goes out bare", () => {
     expect(seedForSite(POST, { ...seed, source: "threads" })).toBeUndefined();
   });
@@ -23,5 +30,17 @@ describe("seedForSite", () => {
     expect(
       seedForSite(POST, { ...seed, post: { text: "x".repeat(300_000) } }),
     ).toBeUndefined();
+  });
+
+  it("passes a TikTok Seed from tiktok.com", () => {
+    const tiktok = { ...seed, source: "tiktok", post: { id: "7441" } };
+    expect(
+      seedForSite("https://www.tiktok.com/@maker/video/7441", tiktok),
+    ).toEqual(tiktok);
+  });
+
+  it("passes a Pinterest Seed from pinterest.com", () => {
+    const pin = { ...seed, source: "pinterest", post: { id: "9" } };
+    expect(seedForSite("https://www.pinterest.com/pin/9/", pin)).toEqual(pin);
   });
 });

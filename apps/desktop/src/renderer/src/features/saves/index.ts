@@ -1,6 +1,7 @@
 export { SaveCard } from "./components/card";
 export {
   LibraryGridProvider,
+  NoteRowDateProvider,
   useMultiSelectActive,
 } from "./components/card/context";
 export { CardThumb } from "./components/card/media";
@@ -18,9 +19,11 @@ export {
   FolderMenu,
   type FolderMenuItem,
 } from "./components/detail/folder-menu";
+export { KebabMenu } from "./components/detail/kebab";
 export { RecentFolderMenu } from "./components/detail/recent-folder-menu";
 export { SaveSelectionBar } from "./components/selection-bar";
 export { StoredFileViewer } from "./components/viewers/file-viewer";
+export { ViewerHud } from "./components/viewers/hud";
 export {
   MediaViewer,
   type ViewerNav,
@@ -29,6 +32,7 @@ export {
 export { onArrivals, takeArrival } from "./lib/arrivals";
 export { useCardActions } from "./hooks/use-card-actions";
 export { useMediaPickOptions } from "./hooks/use-media-pick-options";
+export { createNoteSave } from "./lib/create-note";
 export { confirmEmptyTrash } from "./lib/empty-trash";
 export {
   assignSavesToFolder,
@@ -64,6 +68,7 @@ export {
   openWithKind,
   peekOpenWithApps,
 } from "./lib/menu";
+export { setSaveTags } from "./lib/mutate";
 export { applyNavFilter, descendantFolderIds } from "./lib/nav-filter";
 export {
   notifyUnsupportedDrop,
@@ -98,6 +103,7 @@ export {
   saveDropIds,
 } from "./lib/start-drag";
 export { displayTitleForSave, isNoteSave, isTextOnlySave } from "./lib/text";
+export { toggleFavorite } from "./lib/triage";
 export { asUrlList } from "./lib/url-list";
 export { previewFileIndex, runViewerAction } from "./lib/viewer-actions";
 export { activeVideoShown } from "./state/active-video";
@@ -121,6 +127,7 @@ export {
   importFilesWithDuplicateReview,
 } from "./state/duplicate-import-review";
 export { inspect, useInspect } from "./state/inspect";
+export { showInspectorView } from "./state/inspector-view";
 export {
   LIST_COLUMN_OPTIONS,
   type ListColumnKey,
